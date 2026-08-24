@@ -1,0 +1,5 @@
+com\demo\ledger\model\LedgerEntry.class
+com\demo\ledger\model\PaymentEvent.class
+com\demo\ledger\service\LedgerConsumerService.class
+com\demo\ledger\controller\LedgerController.class
+com\demo\ledger\LedgerServiceApplication.class

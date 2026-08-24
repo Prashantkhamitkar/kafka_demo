@@ -1,0 +1,44 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      routes:
+        - id: payment-service
+          uri: lb://payment-service
+          predicates:
+            - Path=/api/payments/**
+        - id: fraud-service
+          uri: lb://fraud-service
+          predicates:
+            - Path=/api/fraud/**
+        - id: ledger-service
+          uri: lb://ledger-service
+          predicates:
+            - Path=/api/ledger/**
+        - id: notification-service-user
+          uri: lb://notification-service
+          predicates:
+            - Path=/api/users/**
+        - id: notification-service-events
+          uri: lb://notification-service
+          predicates:
+            - Path=/api/events/**
+        - id: notification-service-ws
+          uri: lb://notification-service
+          predicates:
+            - Path=/ws-events/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true

@@ -1,0 +1,4 @@
+com\demo\fraud\service\FraudConsumerService.class
+com\demo\fraud\FraudServiceApplication.class
+com\demo\fraud\controller\FraudController.class
+com\demo\fraud\model\PaymentEvent.class
